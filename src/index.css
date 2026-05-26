@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "PingFang TC", "Heiti TC", "Microsoft JhengHei", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-800 font-sans antialiased;
+  }
+}
+
+/* 針對 Markdown 渲染微調：打造行政紀要頂級排版氣氛 */
+.markdown-body {
+  line-height: 1.75;
+  color: #334155; /* slate-700 */
+}
+
+.markdown-body h1 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #0f172a; /* slate-900 */
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid #f1f5f9; /* slate-100 */
+  padding-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.markdown-body h2 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #1e293b; /* slate-800 */
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.markdown-body h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #334155;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.markdown-body p {
+  margin-bottom: 1rem;
+}
+
+.markdown-body ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.markdown-body ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.markdown-body li {
+  margin-bottom: 0.5rem;
+}
+
+.markdown-body strong {
+  font-weight: 600;
+  color: #0f172a; /* slate-900 */
+}
+
+.markdown-body blockquote {
+  border-left: 4px solid #6366f1; /* indigo-500 */
+  padding-left: 1rem;
+  color: #475569; /* slate-600 */
+  background-color: #f8fafc; /* slate-50 */
+  border-radius: 0 0.375rem 0.375rem 0;
+  margin: 1rem 0;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.markdown-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.25rem;
+  font-size: 0.85rem;
+}
+
+.markdown-body th {
+  background-color: #f8fafc; /* slate-50 */
+  border: 1px solid #e2e8f0; /* slate-200 */
+  padding: 0.5rem 0.75rem;
+  font-weight: 600;
+  text-align: left;
+  color: #1e293b;
+}
+
+.markdown-body td {
+  border: 1px solid #e2e8f0; /* slate-200 */
+  padding: 0.5rem 0.75rem;
+}
+
+.markdown-body code {
+  font-family: var(--font-mono);
+  background-color: #f1f5f9;
+  padding: 0.125rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: 0.85em;
+  color: #e11d48; /* rose-600 */
+}
+
+.markdown-body pre {
+  background-color: #0f172a; /* slate-900 */
+  color: #f8fafc;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  overflow-x: auto;
+  margin-bottom: 1.25rem;
+}
+
+.markdown-body pre code {
+  color: inherit;
+  background-color: transparent;
+  padding: 0;
+}
+
+/* 微小輔助動畫 */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 15s linear infinite;
+}

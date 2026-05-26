@@ -1,0 +1,6 @@
+{
+  "name": "AI 會議記錄生成與翻譯工具",
+  "description": "這是一款全能型 AI 會議助理。使用者可貼上會議逐字稿、自訂總結風格、核心重點偏好、以及翻譯為英文、日文等外國語系。AI 將自動格式化生成高品質會議記錄摘要，並支援一鍵複製與匯出 Markdown。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
