@@ -1,4 +1,4 @@
-import { Sparkles, HelpCircle, History, Github } from "lucide-react";
+import { Sparkles, HelpCircle, History } from "lucide-react";
 
 interface HeaderProps {
   onShowHistory: () => void;

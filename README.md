@@ -1,20 +1,28 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# AI 會議記錄生成與翻譯工具 (Meeting Assist)
 
-# Run and deploy your AI Studio app
+這是一個全能型 AI 會議助理專案。使用者可以貼上會議逐字稿、自訂總結風格、設定核心重點偏好、以及翻譯為英文、日文等外國語系。AI 將自動格式化生成高品質會議記錄摘要，並支援一鍵複製與匯出 Markdown。
 
-This contains everything you need to run your app locally.
+## 本地開發與執行
 
-View your app in AI Studio: https://ai.studio/apps/7cad6ecc-0843-439c-a31d-9ba62281185a
+### 準備工作
+請確保您的開發環境已安裝 **Node.js**。
 
-## Run Locally
+### 執行步驟
 
-**Prerequisites:**  Node.js
+1. **安裝依賴套件**：
+   ```bash
+   npm install
+   ```
 
+2. **設定環境變數**：
+   建立並設定 `.env` 檔案（可參考 `.env.example`）：
+   ```env
+   GEMINI_API_KEY=您的_GEMINI_API_KEY
+   ```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+3. **啟動開發伺服器**：
+   ```bash
+   npm run dev
+   ```
+   啟動後，即可在瀏覽器中開啟 `http://localhost:3000` 進行存取。
+

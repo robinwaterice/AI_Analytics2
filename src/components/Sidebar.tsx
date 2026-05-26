@@ -7,9 +7,10 @@ import {
   Globe, 
   Flame, 
   Sparkles, 
-  ChevronRight 
+  ChevronRight,
+  Cpu
 } from "lucide-react";
-import { GenerationSettings, MeetingType, SummaryLength, MeetingTone, TranslationLang } from "../types";
+import { GenerationSettings, MeetingType, SummaryLength, MeetingTone, TranslationLang, AIServiceProvider } from "../types";
 import { EXAMPLES, ExampleTemplate } from "./Templates";
 
 interface SidebarProps {
@@ -43,6 +44,35 @@ export default function Sidebar({ settings, setSettings, onSelectTemplate, isGen
       </div>
 
       <div id="sidebar-content" className="p-5 flex flex-col gap-6">
+        {/* AI 服務提供商 */}
+        <div id="set-ai-provider" className="flex flex-col gap-2">
+          <label id="lbl-ai-provider" className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+            <Cpu className="w-3.5 h-3.5 text-indigo-400" />
+            AI 服務提供商
+          </label>
+          <div id="group-ai-provider" className="grid grid-cols-2 gap-2">
+            {[
+              { id: "gemini", label: "Google Gemini", desc: "gemini-2.5-flash-lite", activeClass: "border-indigo-500 text-indigo-300 bg-slate-800/80" },
+              { id: "nvidia", label: "NVIDIA Nemotron", desc: "nemotron-mini-4b", activeClass: "border-emerald-500 text-emerald-300 bg-slate-800/80" }
+            ].map((item) => (
+              <button
+                key={item.id}
+                id={`btn-provider-${item.id}`}
+                onClick={() => handleSettingChange("aiProvider", item.id as AIServiceProvider)}
+                disabled={isGenerating}
+                className={`w-full text-center p-2 rounded-lg border text-xs transition duration-200 cursor-pointer ${
+                  settings.aiProvider === item.id
+                    ? item.activeClass
+                    : "bg-slate-950/40 border-slate-800 text-slate-300 hover:bg-slate-800/40 hover:border-slate-700"
+                }`}
+              >
+                <div className="font-semibold">{item.label}</div>
+                <div className="text-[9px] text-slate-500 mt-0.5">{item.desc}</div>
+              </button>
+            ))}
+          </div>
+        </div>
+
         {/* 會議類型 */}
         <div id="set-meeting-type" className="flex flex-col gap-2">
           <label id="lbl-meeting-type" className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">

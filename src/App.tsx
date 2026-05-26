@@ -40,6 +40,7 @@ export default function App() {
 
   // 預設生成微調參數
   const [settings, setSettings] = useState<GenerationSettings>({
+    aiProvider: "gemini",
     meetingType: "weekly",
     summaryLength: "comprehensive",
     tone: "professional",
@@ -55,7 +56,15 @@ export default function App() {
     try {
       const stored = localStorage.getItem("ai_meeting_notes_history");
       if (stored) {
-        setHistoryList(JSON.parse(stored));
+        const parsed = JSON.parse(stored);
+        const updated = parsed.map((item: any) => ({
+          ...item,
+          settings: {
+            aiProvider: "gemini",
+            ...item.settings
+          }
+        }));
+        setHistoryList(updated);
       }
     } catch (e) {
       console.error("無法自 LocalStorage 讀取歷史記錄:", e);
